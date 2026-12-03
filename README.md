@@ -213,7 +213,10 @@ Gate details, pack files, and replay: [`docs/trust-and-evidence.md`](docs/trust-
 
 ## Author a skill
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for lanes and review rules, and
+This project is currently not accepting contributions.
+
+The rest of this section is for project maintainers. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for lanes and review rules, and
 [`docs/authoring-skills.md`](docs/authoring-skills.md) for the authoring flow.
 The short version is: place publishable skills under `skills/`, keep
 `SKILL.md` spec-compliant and concise, include script/eval/benchmark artifacts
