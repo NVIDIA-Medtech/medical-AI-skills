@@ -1,7 +1,7 @@
 ---
 name: nv-reason-ct
 description: Run NV-Reason-CT inference on user-provided 3D NIfTI chest or abdominal CT volumes for engineering and research workflows. Not for diagnosis, treatment, or clinical reporting.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, Env
 metadata:
   author: "NVIDIA MedTech <noreply@nvidia.com>"
@@ -159,6 +159,6 @@ Inference uses the upstream contract: `AutoModelForImageTextToText` and `AutoPro
 
 ## License
 
-This skill's documentation, wrapper, and tests are licensed under Apache-2.0. See [LICENSE](LICENSE) for the full terms.
+This skill's wrapper code and tests are licensed under Apache-2.0, and its documentation under CC-BY-4.0. See the repository [LICENSE](https://github.com/NVIDIA-Medtech/medical-AI-skills/blob/dev/LICENSE) for the full terms.
 
-The separately obtained upstream NV-Reason-CT model code, weights, and example data retain their upstream terms, including [OpenMDW-1.1](https://github.com/NVIDIA-Medtech/NV-Reason-CT/blob/main/LICENSE). The skill's Apache-2.0 license does not relicense those assets. Retain the applicable licenses and notices when redistributing either the skill or upstream materials.
+The separately obtained upstream NV-Reason-CT model code, weights, and example data retain their upstream terms, including [OpenMDW-1.1](https://github.com/NVIDIA-Medtech/NV-Reason-CT/blob/main/LICENSE). The skill's license does not relicense those assets. Retain the applicable licenses and notices when redistributing either the skill or upstream materials.

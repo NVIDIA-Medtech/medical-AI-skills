@@ -313,7 +313,8 @@ Medical AI Skills is not a clinical, diagnostic, or regulatory tool.
 ## License
 
 Documentation, skills, and other content are under CC-BY-4.0. Source code is under Apache-2.0. Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. See [`LICENSE`](LICENSE).
-Each shipping spec declares its own license.
+Each skill declares these terms in its `license` field as
+`Apache-2.0 AND CC-BY-4.0`.
 
 ## References
 
