@@ -1,5 +1,8 @@
 # Contributing
 
+This project is currently not accepting contributions. This guide is for
+project maintainers.
+
 This repo publishes **agent-callable medtech skills** that users run
 with their own data and environment. It also accepts skill-shaped **verifiers**
 and supporting harness changes. It does not accept generic agent evaluators,
@@ -320,8 +323,8 @@ system paths, or install outside the active environment.
 
 ## Examples policy
 
-`examples/` is open to external contributions, but it is curated. Canonical
-single-run evidence packs stay in `examples/evidence_packs/`; narrative
+`examples/` is curated. Canonical single-run evidence packs stay in
+`examples/evidence_packs/`; narrative
 multi-pack demos stay in `examples/studies/`. Accept examples that teach or
 test Medical AI Skills:
 
