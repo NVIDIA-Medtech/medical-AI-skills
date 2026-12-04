@@ -319,12 +319,6 @@ Medical AI Skills is not a clinical, diagnostic, or regulatory tool.
 Documentation, skills, and other content are under CC-BY-4.0. Source code is under Apache-2.0. Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. See [`LICENSE`](LICENSE).
 Each shipping spec declares its own license.
 
-[`skills/nv-monai-autoresearch/LICENSE`](skills/nv-monai-autoresearch/LICENSE)
-and [`skills/nv-reason-ct/LICENSE`](skills/nv-reason-ct/LICENSE) are identical
-copies of the root `LICENSE`. They stay in those folders because each folder
-can be installed or exported on its own, and the license text has to travel
-with it. The copies grant the same terms as the root `LICENSE`.
-
 ## References
 
 - Holoscan SDK: <https://docs.nvidia.com/holoscan/index.html>

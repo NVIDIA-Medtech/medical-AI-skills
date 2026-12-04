@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_FILES = ("SKILL.md", "LICENSE", "skill_manifest.yaml")
+PACKAGE_FILES = ("SKILL.md", "skill_manifest.yaml")
 PACKAGE_DIRECTORIES = (
     "assets",
     "references",
