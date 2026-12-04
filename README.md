@@ -120,6 +120,10 @@ make list-skills    # regenerates SKILL_INDEX.md at repo root
 The index filters by declared shape and observed gate behavior. It does not
 order skills by clinical or benchmark performance.
 
+For medical-imaging research planning and resumable experiments, see
+[NV-MONAI-Autoresearch](skills/nv-monai-autoresearch/SKILL.md). The host agent
+follows its workflow; the Python entrypoint initializes the research records.
+
 Scope rules for new catalog entries are in
 [`docs/skill-scope.md`](docs/skill-scope.md). In short: wrap real upstream
 medtech tools, solve engineering tasks, ship safe fixtures, and avoid clinical
@@ -314,6 +318,12 @@ Medical AI Skills is not a clinical, diagnostic, or regulatory tool.
 
 Documentation, skills, and other content are under CC-BY-4.0. Source code is under Apache-2.0. Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. See [`LICENSE`](LICENSE).
 Each shipping spec declares its own license.
+
+[`skills/nv-monai-autoresearch/LICENSE`](skills/nv-monai-autoresearch/LICENSE)
+and [`skills/nv-reason-ct/LICENSE`](skills/nv-reason-ct/LICENSE) are identical
+copies of the root `LICENSE`. They stay in those folders because each folder
+can be installed or exported on its own, and the license text has to travel
+with it. The copies grant the same terms as the root `LICENSE`.
 
 ## References
 
