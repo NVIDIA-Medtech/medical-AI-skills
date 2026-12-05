@@ -1,8 +1,9 @@
 ---
 name: nv-monai-autoresearch
-description: Used for NV-MONAI-Autoresearch medical-imaging research, experiment planning, diagnosis, and resumable optimization. Not for clinical decisions or standalone model inference.
+description: Supplies the operating contract, record templates, and helper scripts for NV-MONAI-Autoresearch medical-imaging research; the host agent itself plans, runs, and diagnoses the experiments. Each helper does one step - initialize a challenge folder, check and seal its records, export the skill, or serve an optional read-only localhost browser. Not for clinical decisions or standalone model inference.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Read Write Edit Bash WebSearch WebFetch
+permissions: [file_read, file_write, network, shell]
 metadata:
   author: "NVIDIA MedTech <noreply@nvidia.com>"
   version: "0.1.0"
@@ -77,6 +78,17 @@ candidate gate; run the general strict check before training and final evaluatio
 python3 "${SKILL_ROOT}/scripts/check_consistency.py" --phase discovery --strict --seal challenge/my-task
 python3 "${SKILL_ROOT}/scripts/check_consistency.py" --strict challenge/my-task
 ```
+
+Files the scripts write:
+
+- `init_challenge.py` creates the three initial records in a new
+  `--output-dir`; it refuses an existing folder.
+- `check_consistency.py` only reads the challenge folder, except that `--seal`
+  writes `.miagent/discovery_gate.json` inside it.
+- `export_skill.py` copies the distributable skill files into a directory that
+  must not exist yet and must be outside the source checkout.
+- `webui/app.py` writes nothing. It serves the challenge folder read-only and
+  binds to `127.0.0.1` unless `--host` says otherwise.
 
 ## Prerequisites
 
