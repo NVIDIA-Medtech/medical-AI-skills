@@ -58,14 +58,6 @@ spacing tags, and writes a `.nii.gz` plus JSON summary.
 python scripts/series_to_volume.py PATH_TO_DICOM_DIR --output PATH_TO_OUT.nii.gz
 ```
 
-For a trusted run with the paired verifier:
-
-```bash
-python -m eval_engine.run_trusted skills/dicom-series-to-volume \
-  --fixture PATH_TO_DICOM_DIR \
-  --out runs/dicom_series_to_volume_trusted
-```
-
 Key output fields: `n_slices`, `series_instance_uid`, `output.path`,
 `output.shape`, `output.spacing`, `output.axcodes`, `output.affine`,
 `hu_range`, and `runtime.conversion_seconds`.
