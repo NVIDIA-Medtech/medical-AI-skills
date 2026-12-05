@@ -1,6 +1,6 @@
 ---
 name: dicom-metadata-extract
-description: Used for extracting selected metadata from one DICOM file and flagging standard-tag PHI presence. Not for anonymization or clinical use.
+description: Used for extracting selected metadata from one DICOM file and flagging standard-tag PHI presence. Bundles a generator that writes a synthetic sample DICOM file for its tests and smoke runs. Not for anonymization or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
