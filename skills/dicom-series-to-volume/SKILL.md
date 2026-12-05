@@ -1,8 +1,9 @@
 ---
 name: dicom-series-to-volume
-description: Used for converting one CT DICOM series folder to a HU NIfTI volume with affine evidence. Not for multi-frame DICOM or clinical use.
-license: Apache-2.0
+description: Used for converting one CT DICOM series folder to a HU NIfTI volume with affine evidence. Bundles a synthetic DICOM fixture generator for its tests and documents an optional trusted replay through the repository's eval harness. Not for multi-frame DICOM or clinical use.
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
+permissions: [file_read, file_write, shell]
 metadata:
   author: 'NVIDIA MedTech Team'
   tags:
@@ -55,14 +56,6 @@ spacing tags, and writes a `.nii.gz` plus JSON summary.
 
 ```bash
 python scripts/series_to_volume.py PATH_TO_DICOM_DIR --output PATH_TO_OUT.nii.gz
-```
-
-For a trusted run with the paired verifier:
-
-```bash
-python -m eval_engine.run_trusted skills/dicom-series-to-volume \
-  --fixture PATH_TO_DICOM_DIR \
-  --out runs/dicom_series_to_volume_trusted
 ```
 
 Key output fields: `n_slices`, `series_instance_uid`, `output.path`,
