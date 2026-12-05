@@ -1,8 +1,9 @@
 ---
 name: nv-monai-autoresearch
-description: Runs the NV-MONAI-Autoresearch medical-imaging research workflow (experiment planning, diagnosis, and resumable optimization) in a durable challenge folder. Bundled helper scripts initialize the folder, check and seal its records, export the skill, and serve an optional read-only localhost browser. Not for clinical decisions or standalone model inference.
+description: Supplies the operating contract, record templates, and helper scripts for NV-MONAI-Autoresearch medical-imaging research; the host agent itself plans, runs, and diagnoses the experiments. Each helper does one step - initialize a challenge folder, check and seal its records, export the skill, or serve an optional read-only localhost browser. Not for clinical decisions or standalone model inference.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Read Write Edit Bash WebSearch WebFetch
+permissions: [file_read, file_write, network, shell]
 metadata:
   author: "NVIDIA MedTech <noreply@nvidia.com>"
   version: "0.1.0"
