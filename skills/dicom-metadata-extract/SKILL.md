@@ -62,11 +62,3 @@ metadata, `phi_present`, and `phi_tags_found`.
 Use this as the smallest end-to-end example of a Medical AI Skills skill. Do not use
 it for anonymization, private-tag review, pixel PHI detection, or clinical
 interpretation.
-
-For second-pass evidence review, generate a trusted run:
-
-```bash
-python -m eval_engine.run_trusted skills/dicom-metadata-extract \
-  --fixture skills/dicom-metadata-extract/fixtures/sample_ct.dcm \
-  --out runs/dicom_metadata_trusted
-```
