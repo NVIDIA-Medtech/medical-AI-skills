@@ -1,7 +1,7 @@
 ---
 name: nv-generate-mr
 description: Used for generating synthetic body MRI volumes with NV-Generate-CTMR rflow-mr. Not for paired masks or production training data.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, shell]
 metadata:
