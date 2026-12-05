@@ -253,9 +253,7 @@ python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py ~/Desktop/363.jpg \
   --backend hf-space-api
 ```
 
-Use the wrapper script directly for agent-generated commands. Do not replace
-it with `eval_engine/run.py` unless the user explicitly asks to run the eval
-harness. Do not redirect stdout with `>` in generated commands: callers and
+Use the wrapper script directly for agent-generated commands. Do not redirect stdout with `>` in generated commands: callers and
 the eval harness read the wrapper's stdout JSON to verify the run. The direct
 runnable surface is:
 
@@ -319,13 +317,13 @@ The `hf-space-api` backend calls the fixed public Hugging Face Space at
 
 ## Fixture Smoke Test
 
-The committed fixture uses a generated synthetic PNG and mock mode so the
-eval harness can verify the wrapper without downloading weights:
+The committed fixture uses a generated synthetic PNG and mock mode, so the
+wrapper can be checked without downloading weights:
 
 ```bash
-python eval_engine/run.py skills/nv-reason-cxr \
-  --fixture skills/nv-reason-cxr/fixtures/synthetic_cxr_input.json \
-  --out runs/nv_reason_cxr_smoke
+python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py \
+  skills/nv-reason-cxr/fixtures/synthetic_cxr_input.json \
+  --mock --out-dir runs/nv_reason_cxr_smoke
 ```
 
 ## Limits
