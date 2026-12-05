@@ -22,7 +22,7 @@ upstream_refs:
   - kind: pypi_package
     name: nibabel
     version_constraint: ">=5.4,<6"
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 intended_use:
   summary: Engineering-time conversion of a single-series DICOM directory (CT) to a
     NIfTI volume in HU, with affine and axcodes computed from the DICOM headers.
