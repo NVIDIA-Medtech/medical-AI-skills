@@ -1,9 +1,9 @@
 ---
 name: dicom-series-preflight
-description: Used for header-only preflight of one DICOM series folder before conversion or inference. Not for de-identification or clinical clearance.
+description: Used for header-only preflight of one DICOM series folder before conversion or inference. Bundles a generator for synthetic DICOM test series; its demo installs pinned dependencies into a disposable virtual environment. Not for de-identification or clinical clearance.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
-permissions: [file_read, file_write, shell]
+permissions: [file_read, file_write, network, shell]
 metadata:
   author: 'NVIDIA MedTech Team'
   tags:
