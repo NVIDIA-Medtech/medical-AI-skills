@@ -1,8 +1,9 @@
 ---
 name: dicom-series-to-volume
-description: Used for converting one CT DICOM series folder to a HU NIfTI volume with affine evidence. Not for multi-frame DICOM or clinical use.
+description: Used for converting one CT DICOM series folder to a HU NIfTI volume with affine evidence. Bundles a synthetic DICOM fixture generator for its tests and documents an optional trusted replay through the repository's eval harness. Not for multi-frame DICOM or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
+permissions: [file_read, file_write, shell]
 metadata:
   author: 'NVIDIA MedTech Team'
   tags:
