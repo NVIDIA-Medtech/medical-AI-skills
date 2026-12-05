@@ -1,7 +1,7 @@
 ---
 name: nv-segment-ct-finetune
 description: Runs standard or fixed-channel softmax finetuning of NV-Segment-CT VISTA3D on CT NIfTI image/label datasets, with optional MONAI-native MLflow tracking and checkpoint evidence. Uses softmax for predefined, mutually exclusive classes; keeps the standard workflow when point prompts or runtime-variable classes are needed. Not for clinical validation.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, WebFetch, Env
 metadata:
   author: 'NVIDIA MedTech <noreply@nvidia.com>'
