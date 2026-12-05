@@ -1,7 +1,7 @@
 ---
 name: dicom-series-preflight
 description: Used for header-only preflight of one DICOM series folder before conversion or inference. Not for de-identification or clinical clearance.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
 metadata:
