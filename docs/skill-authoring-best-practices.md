@@ -55,7 +55,7 @@ YAML frontmatter:
 ---
 name: kebab-case-name
 description: Third-person sentence describing what the skill does and when to use it.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 ---
 ```
@@ -71,7 +71,7 @@ allowed-tools: Bash
 
 | Field           | Why                                                                              |
 |-----------------|----------------------------------------------------------------------------------|
-| `license`       | Declare per-skill license (usually `Apache-2.0`).                                |
+| `license`       | Declare the repository license, `Apache-2.0 AND CC-BY-4.0`.                      |
 | `allowed-tools` | List only the tools the skill needs. Use scalar `Bash` for script-only wrappers. |
 
 The deeper machine-readable spec lives in [`skill_manifest.yaml`](../spec/skill_manifest.schema.json),
