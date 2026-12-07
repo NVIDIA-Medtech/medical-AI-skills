@@ -1,9 +1,9 @@
 ---
 name: nv-generate-vae-finetune
 description: Used for finetuning the NV-Generate-CTMR MAISI VAE from CT/MRI NIfTI datalists. Not for clinical or production data approval.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
-permissions: [env, file_read, file_write, shell]
+permissions: [env, file_read, file_write, network, shell]
 metadata:
   author: NVIDIA MedTech Team
   tags:
