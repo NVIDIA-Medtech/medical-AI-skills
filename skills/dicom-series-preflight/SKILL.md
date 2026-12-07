@@ -1,9 +1,9 @@
 ---
 name: dicom-series-preflight
-description: Used for header-only preflight of one DICOM series folder before conversion or inference. Not for de-identification or clinical clearance.
-license: Apache-2.0
+description: Used for header-only preflight of one DICOM series folder before conversion or inference. Bundles a generator for synthetic DICOM test series; its demo installs pinned dependencies into a disposable virtual environment. Not for de-identification or clinical clearance.
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
-permissions: [file_read, file_write, shell]
+permissions: [file_read, file_write, network, shell]
 metadata:
   author: 'NVIDIA MedTech Team'
   tags:
@@ -77,22 +77,5 @@ For caller data, pass the supplied DICOM directory directly. Read
 header checks for engineering use. If PHI tags are populated, de-identify
 before sharing. If orientation fails, hold downstream segmentation and
 confirm the source geometry.
-
-Pair with `verifiers/dicom-preflight-quality-v1` for a trusted preflight pack:
-
-```bash
-make run-trusted SKILL=dicom_series_preflight \
-  FIXTURE=skills/dicom-series-preflight/fixtures/clean_no_phi \
-  OUT=runs/dicom_preflight_demo
-```
-
-Flagship workflow:
-
-```bash
-make run-workflow \
-  WORKFLOW=examples/workflows/dicom_preflight_gate.yaml \
-  WORKFLOW_INPUT=skills/dicom-series-preflight/fixtures/clean_no_phi \
-  WORKFLOW_OUT=runs/dicom_preflight_gate
-```
 
 Not for de-identification, private-tag review, or clinical clearance.
