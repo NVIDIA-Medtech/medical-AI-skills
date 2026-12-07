@@ -1,7 +1,7 @@
 ---
 name: dicom-metadata-extract
-description: Used for extracting selected metadata from one DICOM file and flagging standard-tag PHI presence. Not for anonymization or clinical use.
-license: Apache-2.0
+description: Used for extracting selected metadata from one DICOM file and flagging standard-tag PHI presence. Bundles a generator that writes a synthetic sample DICOM file for its tests and smoke runs. Not for anonymization or clinical use.
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
 metadata:
@@ -62,11 +62,3 @@ metadata, `phi_present`, and `phi_tags_found`.
 Use this as the smallest end-to-end example of a Medical AI Skills skill. Do not use
 it for anonymization, private-tag review, pixel PHI detection, or clinical
 interpretation.
-
-For second-pass evidence review, generate a trusted run:
-
-```bash
-python -m eval_engine.run_trusted skills/dicom-metadata-extract \
-  --fixture skills/dicom-metadata-extract/fixtures/sample_ct.dcm \
-  --out runs/dicom_metadata_trusted
-```
