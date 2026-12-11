@@ -253,6 +253,7 @@ make verify
 | [`skills/nv-reason-cxr`](skills/nv-reason-cxr/) | NV-Reason-CXR-3B inference on a user-provided chest X-ray PNG/JPEG |
 | [`skills/nv-reason-pathwsi`](skills/nv-reason-pathwsi/) | NV-Reason-PathWSI inference on a user-provided PNG/JPEG pathology patch or tile |
 | [`skills/medtech-model-evidence-export`](skills/medtech-model-evidence-export/) | Post-hoc MLflow export for sanitized medtech model-inference metadata, metrics, provenance, and approved review artifacts |
+| [`skills/enable-monai-mlflow-tracking`](skills/enable-monai-mlflow-tracking/) | Additive MONAI bundle overlays for live MLflow progress and existing validation metrics |
 | [`verifiers/skill-completeness-v1`](verifiers/skill-completeness-v1/) | structural and manifest-spec verifier |
 | [`verifiers/dicom-metadata-quality-v1`](verifiers/dicom-metadata-quality-v1/) | paired verifier for DICOM metadata evidence packs and PHI-scope disclosure |
 | [`verifiers/dicom-preflight-quality-v1`](verifiers/dicom-preflight-quality-v1/) | paired verifier for DICOM preflight evidence packs |
