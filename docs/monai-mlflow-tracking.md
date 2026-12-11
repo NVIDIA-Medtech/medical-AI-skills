@@ -1,0 +1,108 @@
+# MONAI bundle MLflow tracking: contribution and validation
+
+The [enable-monai-mlflow-tracking](../skills/enable-monai-mlflow-tracking/SKILL.md)
+skill instruments an existing supported MONAI bundle with native MONAI
+MLFlowHandler callbacks. It generates an additive config overlay and preserves
+the original model recipe, evaluator cadence, checkpoints and execution entrypoint.
+It adds live tracking rather than exporting a completed run after the fact.
+
+## Scope and version
+
+The catalog entry starts at **0.1.0** in `skill_manifest.yaml`. It derives from
+the internally tested v0.3.2 development proposal (source revision
+`c627b4e`). Historical evidence retains its original version labels. The two
+tracking scripts retain the same executable AST; source changes are license
+headers, executable metadata and repository formatting. No tracking lifecycle
+behavior was changed for catalog packaging.
+
+Automatic overlay generation supports explicit MONAI SupervisedTrainer and
+SupervisedEvaluator configs. Fine-tuning requires the original CheckpointLoader.
+Custom engines, distributed execution, cross-process reporting adapters, model
+registration and serving need separate model-specific support. Existing
+canonical tracking options remain preferable where they already meet the need.
+
+## Retained model evidence
+
+These are small before/after integration smokes, including declared reuse of
+cases for training and validation. They are not holdout quality measurements.
+
+| Bundle | Version | Exercised behavior |
+|---|---|---|
+| Spleen CT segmentation | 0.6.1 | Local training, checkpoint-initialized fine-tuning, standalone evaluation and label-free inference; saved Genie overlay replay on Databricks |
+| Prostate MRI anatomy | 0.3.6 | Local training with separate evaluator metrics and unchanged results/checkpoints |
+| BraTS MRI segmentation | 0.5.4 | Local training using the bundle-compatible MONAI 1.4.0 runtime and explicit modality/label preparation |
+| Segmentation template (YAML) | 0.0.4 | Local training with multiple evaluator metrics and original checkpoints |
+| Classification template (YAML) | 0.0.4 | Local synthetic 2D classification training with accuracy/F1 and original checkpoint selection |
+
+The generic companion's retained Databricks proof is the exact saved
+Genie-generated spleen overlay, executed by a notebook runner: one A10,
+AI Runtime v5, two epochs per variant, identical losses and validation values,
+148 matching final state tensors, preserved checkpoints, an independent live
+loss read while RUNNING and FINISHED status. Runtime: Python 3.12.3,
+MONAI 1.5.1, Torch 2.9.0+cu129, MLflow 3.8.1 and Ignite 0.5.3. Managed
+Torch/MLflow stayed unchanged; no artifacts were uploaded.
+
+Separate NV-Segment-CT native-parent tracking evidence is not proof of
+cross-process transport in this generic companion. Fresh independent Genie
+discovery/execution and visual MLflow chart inspection remain partner checks.
+The retained job replay does not establish those outcomes.
+
+## Reproduce the contribution's local checks
+
+Use a compatible existing environment; the commands allocate no cloud compute
+and download no model weights. Planner-only requirements and execution
+requirements are distinguished in the skill's Prerequisites section.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python -m pytest \
+  skills/enable-monai-mlflow-tracking/tests -q --import-mode=importlib
+make run-skill SKILL=enable-monai-mlflow-tracking \
+  FIXTURE=skills/enable-monai-mlflow-tracking/fixtures/synthetic_bundle/configs \
+  OUT=runs/monai_tracking_smoke
+make audit-skill SKILL=enable-monai-mlflow-tracking
+python -m eval_engine.reproducibility --target enable-monai-mlflow-tracking
+```
+
+The integration test modules skip when their optional MONAI/tracking runtime
+is absent, so the repository's minimal no-GPU CI can collect the suite. Run
+them in the declared compatible environment for behavioral validation; a skip
+is not a successful integration test.
+
+The CPU tests execute a deterministic synthetic model, read actual live loss
+from an independent MLflow client, observe separate evaluators at epoch zero
+and non-unit intervals, compare before/after results and checkpoints, and
+exercise failure propagation. Other cases cover finetuning, standalone modes,
+multiple evaluators, duplicate tracking, config-stack expressions, schema and
+portable extraction into a path with spaces. Generated outputs stay temporary.
+The manifest smoke only plans an overlay; it proves no model execution occurred.
+
+The source includes positive and negative prompt cases in `evals/evals.json`
+and a paired scenario in `evals/baseline.yaml`. The repository's mock paired
+runner currently implements only the reference DICOM scenario, so it cannot
+execute the MONAI scenario yet. This is a harness gap, not a completed agent
+evaluation. Do not reuse the DICOM mock or prefill a passing result.
+
+Publication/signing artifacts are generated by managed NVSkills CI after
+review. Local static checks do not substitute for that process. Raw local logs,
+private workspace links, model weights and medical inputs are not part of the
+contribution.
+
+## Emanuele's partner trial
+
+Register a checkout's `skills/` parent folder in Genie Code Settings, following
+the [official skill guide](https://docs.databricks.com/aws/en/genie-code/skills).
+Enable this skill and start a fresh chat. Use an already working bundle and
+the caller's actual config stack, runtime, output location and experiment.
+
+First ask to add live MLflow tracking while preserving the recipe and existing
+validation metrics, with planning only. Repeat in another fresh chat using
+explicit `@enable-monai-mlflow-tracking` selection. Keep earlier answers and
+completed overlays out of the second chat. Record the revision, exact prompts,
+selected skill, generated diff and corrective prompts separately for each pass.
+
+After reviewing the generated change, agree on a bounded execution using the
+same smoke settings for baseline and tracked runs. Record an independent API
+loss read while RUNNING, actual evaluator histories and aligned steps,
+before/after loss/weights/checkpoints, terminal status and visual chart results.
+Classify setup, discovery, planning, execution and UI failures separately.
+Keep private run links and raw chat exports in the agreed private channel.
