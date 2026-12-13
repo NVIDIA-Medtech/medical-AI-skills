@@ -1,7 +1,7 @@
 ---
 name: dicom-volume-quality-v1
 description: Used to verify dicom-series-to-volume evidence packs by comparing JSON geometry evidence with the emitted NIfTI artifact. Not for clinical validation.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 metadata:
   author: "NVIDIA MedTech <noreply@nvidia.com>"

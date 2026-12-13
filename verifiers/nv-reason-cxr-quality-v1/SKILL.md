@@ -1,7 +1,7 @@
 ---
 name: nv-reason-cxr-quality-v1
 description: Used to verify nv-reason-cxr evidence packs for source-pack success, fixture/image hash binding, NV-Reason-CXR runtime identity, response shape, scope disclosure, and conservative forbidden overreach phrases.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 metadata:
   author: "NVIDIA MedTech <noreply@nvidia.com>"

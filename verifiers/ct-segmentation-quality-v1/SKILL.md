@@ -1,7 +1,7 @@
 ---
 name: ct-segmentation-quality-v1
 description: Audits nv_segment_ct evidence packs for label-map readability, anatomy plausibility (organ volume bounds, fragmentation, bilateral symmetry, liver-larger-than-spleen), and optional per-class Dice/IoU against a referenced ground-truth label map. Engineering verification only.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 ---
 
 # ct_segmentation_quality_v1

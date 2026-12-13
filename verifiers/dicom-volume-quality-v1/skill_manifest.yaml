@@ -20,7 +20,7 @@ upstream_refs:
     name: dicom_volume_quality_v1
     version: 0.1.0
     notes: Deterministic verifier script and schema version tracked in this repo.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 intended_use:
   summary: >
     Deterministic verifier for dicom_series_to_volume evidence packs. Audits
