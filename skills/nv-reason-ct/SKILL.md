@@ -120,7 +120,7 @@ Environment variables:
 | Variable | When to use |
 |---|---|
 | `NV_REASON_CT_MODEL` | Override the Hub model id or select a complete local export. |
-| `NV_REASON_CT_REVISION` | Select a reviewed Hub model revision; prefer an immutable revision for evidence runs. Ignored for local exports. |
+| `NV_REASON_CT_REVISION` | Select a reviewed Hub model commit. Live inference accepts only a full 40-character commit SHA. Ignored for local exports. |
 | `HF_HOME` | Point to a caller-managed Hugging Face cache. |
 | `HF_HUB_CACHE` | Set an explicit model cache under `HF_HOME` when isolating a run; overrides any inherited shared Hub cache location. |
 | `HF_MODULES_CACHE` | Isolate downloaded Transformers custom-code modules for a disposable run. |
@@ -139,7 +139,7 @@ Inference uses the upstream contract: `AutoModelForImageTextToText` and `AutoPro
 - It checks readable 3D NIfTI structure, positive voxel spacing, a finite affine, and file identity. It does not verify de-identification, Hounsfield-unit calibration, anatomy coverage, crop quality, or clinical correctness.
 - Model output can hallucinate, omit findings, or present unreliable reasoning. Reviewable reasoning text is generated output, not proof of the model's internal computation.
 - CT scans and model weights must be supplied separately. The upstream examples demonstrate inference wiring and provide no clinical ground truth. A successful setup check is not completed model inference.
-- The moving `main` revision is suitable only for development. Replace it with the reviewed immutable public release revision before publication.
+- The default Hub revision is the public release commit `386b93e034983f6c1fc841a43833a1b6a0cd9c13`. Live inference refuses moving refs such as `main`, so custom code runs only from a pinned commit.
 - This wrapper does not cover the Gradio UI, finetuning, retraining, clinical deployment, or patient-facing use.
 
 ## Troubleshooting
