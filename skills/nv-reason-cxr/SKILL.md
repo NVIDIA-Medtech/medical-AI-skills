@@ -25,16 +25,21 @@ metadata:
 - Run `scripts/run_nv_reason_cxr.py` through the documented command below; pass `--out-dir` only for generated fixtures or harness-managed artifact directories.
 - If a host agent exposes `run_script`, use `run_script("scripts/run_nv_reason_cxr.py", args=[...])`; otherwise run the Bash/Python command shown below.
 - Check the emitted JSON and paired verifier guidance before treating the run as evidence.
-- When reporting a completed run, return the full wrapper JSON or at minimum
-  the complete `output.response_text` exactly as emitted, including any
-  model-generated `<think>...</think>` and `<answer>...</answer>` sections. Do
-  not collapse the result to labels unless the user explicitly asks for a
-  summary.
+- Use `--backend hf-space-api` only when the user asks for the hosted API and
+  confirms the image and prompt may be sent to a public Hugging Face Space;
+  then pass `--confirm-public-upload`. Without that flag the wrapper refuses
+  to upload. Otherwise use the default local backend.
+- When reporting a completed run, return the model's `<answer>...</answer>`
+  section from `output.response_text` exactly as emitted (or the whole
+  `response_text` if it has no answer tags), and say the full output is in the
+  wrapper JSON. Do not repeat the `<think>...</think>` reasoning unless the
+  user asks for it. Do not collapse the result to labels unless the user
+  explicitly asks for a summary.
 
 ## Available Scripts
 | Script | Purpose | Arguments |
 |---|---|---|
-| `scripts/run_nv_reason_cxr.py` | Primary entrypoint declared by skill_manifest.yaml. | `PATH_TO_CXR_OR_FIXTURE [--out-dir OUT_DIR] [--backend local\|hf-space-api] [--mock] [--check-setup]` |
+| `scripts/run_nv_reason_cxr.py` | Primary entrypoint declared by skill_manifest.yaml. | `PATH_TO_CXR_OR_FIXTURE [--out-dir OUT_DIR] [--backend local\|hf-space-api] [--confirm-public-upload] [--mock] [--check-setup]` |
 
 ## Prerequisites
 - Local backend requirements: GPU/CUDA when declared by the manifest; Python packages listed in `runtime.side_effects.pip_packages`.
@@ -87,7 +92,7 @@ For a public image and prompt, select the hosted backend explicitly. It requires
 ```bash
 python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py PATH_TO_CXR_OR_FIXTURE \
   --prompt "Find abnormalities and support devices." \
-  --backend hf-space-api
+  --backend hf-space-api --confirm-public-upload
 ```
 
 Do not invent `Medical AI Skills run`, `eval_engine/run.py`, `infer.py`, or
@@ -210,7 +215,7 @@ PROMPT
 
 python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py PATH_TO_CXR.png \
   --prompt "$prompt" \
-  --backend hf-space-api
+  --backend hf-space-api --confirm-public-upload
 ```
 
 Use `IFS= read -r -d '' prompt <<'PROMPT'`, not command substitution, for long
@@ -237,7 +242,7 @@ For public API inference without installing model packages locally:
 ```bash
 python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py PATH_TO_CXR.png \
   --prompt "Find abnormalities and support devices." \
-  --backend hf-space-api
+  --backend hf-space-api --confirm-public-upload
 ```
 
 For user requests that include local path or backend instructions, keep those
@@ -250,7 +255,7 @@ User request: find abnormalities in ~/Desktop/363.jpg (use API)
 ```bash
 python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py ~/Desktop/363.jpg \
   --prompt "Find abnormalities and support devices." \
-  --backend hf-space-api
+  --backend hf-space-api --confirm-public-upload
 ```
 
 Use the wrapper script directly for agent-generated commands. Do not redirect stdout with `>` in generated commands: callers and
@@ -282,6 +287,9 @@ python skills/nv-reason-cxr/scripts/run_nv_reason_cxr.py PATH_TO_CXR.jpg \
 Flags:
 
 - `--backend local|hf-space-api` — inference backend, default `local`.
+- `--confirm-public-upload` — required for a live `hf-space-api` run; pass it
+  only after the user agrees to send the prompt and image pixels to the public
+  Space.
 - `--model-id` — Hugging Face model ID or local directory, default `nvidia/NV-Reason-CXR-3B`. Model and processor load the same pinned revision. The result records that revision for Hub models.
 - `--device auto|cuda|cpu` — default `auto`, using CUDA when available.
 - `--allow-cpu` — required for live CPU inference; CPU runs can be very slow.
