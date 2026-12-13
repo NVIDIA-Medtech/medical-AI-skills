@@ -1,6 +1,6 @@
 ---
 name: enable-monai-mlflow-tracking
-description: Used for adding live MLflow tracking to existing MONAI bundle training, fine-tuning, evaluation or inference. Not for arbitrary custom engines, model registration or clinical use.
+description: Used for adding live MLflow tracking to existing MONAI bundle training, fine-tuning, evaluation or inference, and for recording a bundle model's inference or deployment operation as its own MLflow run. Not for arbitrary custom engines, model registration or clinical use.
 license: CC-BY-4.0 AND Apache-2.0
 allowed-tools: Bash, Read, Write
 metadata:
