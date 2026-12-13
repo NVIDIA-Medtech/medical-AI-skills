@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr-brain-finetune
-description: Used for finetuning NV-Generate-CTMR MR-Brain v1 for T1, T2, FLAIR, SWI, or MRA data from a NIfTI datalist. Not for clinical or production data approval.
+description: Finetunes the NV-Generate-CTMR MR-Brain v1 diffusion UNet on T1, T2, FLAIR, SWI, or MRA NIfTI volumes listed in a datalist. The wrapper validates the datalist, stages configs, checks the pinned upstream checkout with git, and launches the upstream embedding, training, and optional inference scripts as subprocesses (torch.distributed.run for multiple GPUs), writing configs, embeddings, checkpoints, images, logs, and a JSON summary under the output directory; --preflight only validates and stages. Each setup step does one thing - git clone the pinned NV-Generate-CTMR source from GitHub into ~/.cache/nvidia-skills, pip install its requirements, download two pinned checkpoints from Hugging Face (also done by --download-model-data), or pip install and run TensorBoard locally to view training logs. A placeholder fixture and offline tests check the wrapper. Not for clinical or production data approval.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, WebFetch, Env
 permissions: [env, file_read, file_write, network, shell]
