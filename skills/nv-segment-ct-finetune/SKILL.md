@@ -1,6 +1,6 @@
 ---
 name: nv-segment-ct-finetune
-description: Runs standard or fixed-channel softmax finetuning of NV-Segment-CT VISTA3D on CT NIfTI image/label datasets, with optional MONAI-native MLflow tracking and checkpoint evidence. Uses softmax for predefined, mutually exclusive classes; keeps the standard workflow when point prompts or runtime-variable classes are needed. Not for clinical validation.
+description: Runs standard or fixed-channel softmax finetuning of NV-Segment-CT VISTA3D on labeled CT NIfTI datasets by launching the upstream MONAI bundle trainer and pre/post evaluation as subprocesses (torchrun for multi-GPU), with optional MLflow tracking to a local mlruns folder or a caller-approved remote server. Softmax suits predefined, mutually exclusive classes; the standard workflow keeps point prompts and runtime-variable classes. The wrapper audits the dataset, downloads the pinned model bundle from Hugging Face and the label dictionary from raw.githubusercontent.com when missing, may pip install MONAI 1.4 into a venv under ~/.cache and rerun itself there, writes configs into bundle/configs, logs GPU memory with nvidia-smi, synthesizes smoke NIfTIs when missing, compares checkpoints, and writes output.json with Dice and a recommended checkpoint. Each setup step does one thing - pip install dependencies or MLflow, or git clone the pinned NV-Segment-CTMR source for --softmax. Not for clinical validation.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, WebFetch, Env
 permissions: [env, file_read, file_write, network, shell]
