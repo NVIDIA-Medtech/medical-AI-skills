@@ -1,6 +1,6 @@
 ---
 name: nv-generate-ct-rflow
-description: Generates synthetic CT volumes and anatomy label masks with NV-Generate-CTMR rflow-ct. The skill bundles a main wrapper, small helper scripts, and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights and mask data, generating masks or images, or listing anatomy labels. Not for production training data without review.
+description: Generates synthetic CT volumes and anatomy label masks with NV-Generate-CTMR rflow-ct. Separate wrapper scripts generate masks, generate images, or list anatomy labels; they run the upstream inference as a subprocess and stop with a download hint if weights are missing. SKILL.md gives the setup commands that clone the pinned upstream repository, install its dependencies, and download weights and mask data. Not for production training data without review.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
