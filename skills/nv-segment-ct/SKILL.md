@@ -1,6 +1,6 @@
 ---
 name: nv-segment-ct
-description: Used for running NV-Segment-CT VISTA3D on CT NIfTI volumes and recording label-map evidence.
+description: Runs NV-Segment-CT VISTA3D segmentation on a CT NIfTI volume for requested label IDs through the official Hugging Face pipeline helper, writes the label-map NIfTI, and prints JSON evidence - labels present, per-class voxel counts and volumes, and input/output geometry checks. Each setup step does one thing - create a Python 3.10 venv under ~/.cache/nvidia-skills, pip install the pinned upstream requirements from raw.githubusercontent.com plus transformers and typer, or download the pinned model bundle from Hugging Face into the skill's bundle/ folder. Each fixture helper does one thing - one downloads the public MSD Task09 Spleen tarball (~1.5 GB) from the msd-for-monai S3 bucket, caches it under .workbench_data/, and extracts one CT case; the other writes a tiny synthetic CT NIfTI for preflight checks. Offline tests check the mask summary and the downloader. Not for clinical interpretation, production deployment, or non-CT modalities.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, network, shell]
