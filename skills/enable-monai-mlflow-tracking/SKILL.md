@@ -105,5 +105,5 @@ when `--apply` is selected. Keep generated outputs and user data outside the ski
 Documentation, including this skill file, is licensed under CC-BY-4.0.
 Python source and tests are licensed under Apache-2.0. The combined skill
 uses both licenses according to this content split; they are not alternatives.
-See [LICENSE](LICENSE) for both complete license texts and
+See the repository [LICENSE](https://github.com/NVIDIA-Medtech/medical-AI-skills/blob/dev/LICENSE) for both complete license texts and
 [NOTICE.txt](NOTICE.txt) for dependency attributions.

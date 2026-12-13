@@ -111,7 +111,7 @@ Licensed under BSD-2-Clause (https://github.com/richzhang/PerceptualSimilarity/b
 
 Additional dependencies used by enable-monai-mlflow-tracking:
 These packages are installed separately; their source is not vendored in the skill.
-Versions below identify the validation versions disclosed in OSRB bug 7088300.
+Versions below identify the versions the skill was validated with.
 
 PyTorch Ignite (pytorch-ignite), version 0.5.3
 Licensed under BSD-3-Clause

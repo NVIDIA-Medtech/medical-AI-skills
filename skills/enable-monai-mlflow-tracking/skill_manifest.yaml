@@ -8,7 +8,7 @@ license_restrictions:
   documentation: CC-BY-4.0
   code: Apache-2.0
   scope: Documentation (including this manifest and SKILL.md) is CC-BY-4.0; Python source and tests are Apache-2.0.
-  license_texts: LICENSE
+  license_texts: https://github.com/NVIDIA-Medtech/medical-AI-skills/blob/dev/LICENSE
 upstream_refs:
   - {kind: pypi_package, name: monai, version_constraint: ">=1.4,<1.6"}
   - {kind: pypi_package, name: mlflow, version_constraint: ">=3.8,<4"}

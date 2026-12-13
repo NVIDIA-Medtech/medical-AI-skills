@@ -3,7 +3,8 @@ MONAI MLflow Tracking Skill
 Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 
 Documentation and skill metadata are licensed under CC-BY-4.0. Python source
-and tests are licensed under Apache-2.0. See the LICENSE in this directory.
+and tests are licensed under Apache-2.0. See the repository LICENSE:
+https://github.com/NVIDIA-Medtech/medical-AI-skills/blob/dev/LICENSE
 Third-party dependencies retain their own license terms. Packages are installed
 separately; no third-party package source is vendored in this skill.
 
@@ -26,7 +27,7 @@ https://github.com/yaml/pyyaml/blob/main/LICENSE
 
 Additional dependencies used by enable-monai-mlflow-tracking:
 These packages are installed separately; their source is not vendored in the skill.
-Versions below identify the validation versions disclosed in OSRB bug 7088300.
+Versions below identify the versions the skill was validated with.
 
 PyTorch Ignite (pytorch-ignite), version 0.5.3
 Licensed under BSD-3-Clause
