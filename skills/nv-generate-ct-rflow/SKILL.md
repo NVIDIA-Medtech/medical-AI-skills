@@ -1,6 +1,6 @@
 ---
 name: nv-generate-ct-rflow
-description: Generates synthetic CT volumes with paired anatomy label masks using NV-Generate-CTMR rflow-ct (ddpm-ct is also accepted) on an NVIDIA GPU. Documented setup clones the upstream GitHub repository at a pinned commit, pip-installs its requirements, and runs the upstream downloader for model weights and mask datasets from Hugging Face. Each script does one step - the main wrapper stages config overrides, runs preflight and cost checks, launches upstream inference as a subprocess, records the upstream commit, writes NIfTI outputs and a summary.html preview under the output directory, and prints JSON results; advanced helpers call upstream code to generate raw masks only, a CT image from an existing label mask, or CT images without labels; a lookup helper lists anatomy label classes from the local checkout. Not for production training data without review.
+description: Generates synthetic CT volumes and anatomy label masks with NV-Generate-CTMR rflow-ct. The skill bundles a main wrapper, small helper scripts, and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights and mask data, generating masks or images, or listing anatomy labels. Not for production training data without review.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
