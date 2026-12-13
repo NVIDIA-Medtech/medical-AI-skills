@@ -1,6 +1,6 @@
 ---
 name: nv-reason-ct
-description: Run NV-Reason-CT inference on user-provided 3D NIfTI chest or abdominal CT volumes for engineering and research workflows. Not for diagnosis, treatment, or clinical reporting.
+description: Runs NV-Reason-CT inference on one user-provided 3D NIfTI chest or abdominal CT volume and a text prompt for engineering and research workflows, printing the model's text response (upstream default prompts ask for a structured CT report) and run metadata as JSON. Inference needs CUDA and explicit --trust-model-code consent, then runs the model's custom code from a pinned Hugging Face commit or a local export, downloading Hub files from huggingface.co unless cached; truncated output is also saved to --out-dir. Other parts each do one step - a read-only setup check reports packages, GPU, and cached assets; EXAMPLES.md clones the upstream GitHub repository into a temporary directory, pulls its example CT volumes with Git LFS, and pre-downloads the model with the hf CLI; offline tests use test doubles and run the CLI as a subprocess; opt-in live tests run the wrapper and upstream inference.py on cached assets and compare outputs. Not for diagnosis, treatment, or clinical reporting.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, Env
 permissions: [env, file_read, file_write, network, shell]
