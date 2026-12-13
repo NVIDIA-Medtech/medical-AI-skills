@@ -362,12 +362,10 @@ only when it becomes shared infrastructure, not a one-off experiment.
 
 ## Signing your work
 
-We require that all contributors "sign-off" on their commits. This certifies
-that the contribution is your original work, or you have rights to submit it
-under the same license, or a compatible license.
-
-Any contribution which contains commits that are not Signed-Off will not be
-accepted.
+Maintainers sign off on their commits under the Developer Certificate of
+Origin (DCO). The sign-off certifies that the change is the author's original
+work, or that the author has the right to submit it under the same or a
+compatible license. Commits without a sign-off are not merged.
 
 To sign off on a commit you simply use the `--signoff` (or `-s`) option when
 committing your changes:
