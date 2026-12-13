@@ -1,6 +1,6 @@
 ---
 name: dicom-series-to-volume
-description: Used for converting one CT DICOM series folder to a HU NIfTI volume with affine evidence. Bundles a synthetic DICOM fixture generator for its tests and documents an optional trusted replay through the repository's eval harness. Not for multi-frame DICOM or clinical use.
+description: Converts one DICOM series folder, intended for single-series CT, to a NIfTI volume - scripts/series_to_volume.py reads every file with pixel data, sorts slices by position, applies RescaleSlope and RescaleIntercept (Hounsfield units for CT), builds a RAS affine from orientation and spacing tags, writes a .nii.gz (by default beside the input folder), and prints JSON with geometry, axcodes, value range, modality, and a short header summary. It reports modality and series count but does not enforce CT or a single series. Each other shipped file does one step - fixtures/generate_fixtures.py deletes and rewrites the .dcm files of two synthetic 32-slice CT series (canonical and left-right flipped) in its own folder, and the test checks affine construction and NiBabel reorientation on synthetic geometry in memory. Not for multi-frame DICOM or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
@@ -37,7 +37,7 @@ metadata:
 - Run commands from the repository root unless an existing section below says otherwise.
 
 ## Limitations
-- Single-series only; multi-series input is rejected at preflight.
+- Single-series only. The script reports the series count but does not reject multi-series input; run dicom-series-preflight first.
 - Multi-frame DICOM (NumberOfFrames > 1 per file) not supported.
 - Compressed transfer syntaxes (JPEG / JPEG2000 / RLE) not supported.
 - No voxel reorientation. The affine is derived from DICOM headers and represented in NIfTI/RAS coordinates; a downstream gate (e.g. expected_axcodes) is expected to assert orientation before this volume is fed to a segmentation model.
