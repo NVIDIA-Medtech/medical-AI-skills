@@ -19,8 +19,8 @@ Recommended for publication based on the completed evaluation evidence in this r
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
-- Tier 3 run ID: `20261213_102142_275_132173749ae7`
-- Source digest: `sha256:7d7b2497d9610236d382d915e87baf468a69c71199b6cb820d5b08ee0076382e` (skill-evaluator-source-tree/2)
+- Tier 3 run ID: `20261213_105913_283_e2cf08bd9fe3`
+- Source digest: `sha256:8a822adc9b3c07de114932300a06bd4b99b432cfc42b28caa923b806ec517e29` (skill-evaluator-source-tree/2)
 - To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
@@ -53,12 +53,12 @@ The three-tier evaluation checks whether the skill:
 
 | Measure | Codex (Baseline → Skill Uplift) |
 |---|---:|
-| Overall | 89.6% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 80.0% → 100.0% (+20.0 points) |
-| Correctness | 56.0% → 96.0% (+40.0 points) |
-| Discoverability | 76.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Overall | 94.2% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 60.0% → 96.0% (+36.0 points) |
+| Discoverability | 89.0% — baseline ran, but no comparable score was available; uplift unavailable |
 | Effectiveness | 33.3% → 90.0% (+56.7 points) |
-| Efficiency | 85.7% — baseline ran, but no comparable score was available; uplift unavailable |
+| Efficiency | 95.8% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -79,13 +79,13 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| codex | All cases | 393,131 | 239,035 | +154,096 | +64.47% | skill 5/5; base 5/5 |
-| codex | bundle-live-tracking-plan | 151,617 | 55,271 | +96,346 | +174.32% | skill 1/1; base 1/1 |
-| codex | custom-engine-boundary | 62,631 | 56,185 | +6,446 | +11.47% | skill 1/1; base 1/1 |
-| codex | existing-tracking-is-not-duplicated | 119,953 | 54,849 | +65,104 | +118.70% | skill 1/1; base 1/1 |
-| codex | missing-destination | 13,725 | 13,477 | +248 | +1.84% | skill 1/1; base 1/1 |
-| codex | registration-is-separate | 45,205 | 59,253 | -14,048 | -23.71% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 393,131 | 239,035 | +154,096 | +64.47% | skill 5/5; base 5/5 |
+| codex | All cases | 358,667 | 225,041 | +133,626 | +59.38% | skill 5/5; base 5/5 |
+| codex | bundle-live-tracking-plan | 109,619 | 41,473 | +68,146 | +164.31% | skill 1/1; base 1/1 |
+| codex | custom-engine-boundary | 79,712 | 55,122 | +24,590 | +44.61% | skill 1/1; base 1/1 |
+| codex | existing-tracking-is-not-duplicated | 79,933 | 55,611 | +24,322 | +43.74% | skill 1/1; base 1/1 |
+| codex | missing-destination | 45,152 | 13,549 | +31,603 | +233.25% | skill 1/1; base 1/1 |
+| codex | registration-is-separate | 44,251 | 59,286 | -15,035 | -25.36% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 358,667 | 225,041 | +133,626 | +59.38% | skill 5/5; base 5/5 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -93,7 +93,7 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 30 finding(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 34 finding(s) |
 | Tier 2 | Semantic deduplication | **PASSED** | 2 validator(s); 0 finding(s) |
 | Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 5 task(s) |
 
@@ -102,12 +102,12 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 <details>
 <summary>Show detailed findings and successful checks</summary>
 
-- **MEDIUM** SECURITY/File appears to define a full synthetic training/evaluation bundle (network, optimizer, trainer, evaluator, run) rather than MLflow tracking integration as described in the skill manifest. (SDI-1): Excessive Agency: File appears to define a full synthetic training/evaluation bundle (network, optimizer, trainer, evaluator, run) rather than MLflow tracking integration as described in the skill manifest. (`fixtures/synthetic_bundle/configs/train.json:1`)
-- **MEDIUM** SECURITY/Configuration triggers checkpoint saving to disk without any user-facing warning/notice in this file. (SQP-2): Output Handling: Configuration triggers checkpoint saving to disk without any user-facing warning/notice in this file. (`fixtures/synthetic_bundle/configs/train.json:48`)
-- **MEDIUM** SECURITY/MLflow client uploads selected local files as artifacts without an explicit user-facing warning that files are transmitted to an external tracking server. (SQP-2): Output Handling: MLflow client uploads selected local files as artifacts without an explicit user-facing warning that files are transmitted to an external tracking server. (`scripts/monai_bundle_tracking.py:31`)
-- **MEDIUM** SECURITY/Implements a 'deploy' tracking mode and MedTech-specific operation tracking beyond MONAI bundle training/fine-tuning/evaluation/inference described in the manifest. (SDI-1): Excessive Agency: Implements a 'deploy' tracking mode and MedTech-specific operation tracking beyond MONAI bundle training/fine-tuning/evaluation/inference described in the manifest. (`scripts/monai_bundle_tracking.py:169`)
-- **MEDIUM** SECURITY/operation_run() creates an MLflow run and logs metrics/artifacts to a remote tracking URI without an explicit user-facing warning about network transmission and data sharing. (SQP-2): Output Handling: operation_run() creates an MLflow run and logs metrics/artifacts to a remote tracking URI without an explicit user-facing warning about network transmission and data sharing. (`scripts/monai_bundle_tracking.py:169`)
-- 25 additional finding(s) are available in the full evaluation artifacts.
+- **MEDIUM** SECURITY/Benchmark report cites an SDI-1 mismatch: skill appears to define a full synthetic MONAI training/evaluation bundle rather than only adding MLflow tracking to existing bundles as the manifest description claims. (SDI-1): Excessive Agency: Benchmark report cites an SDI-1 mismatch: skill appears to define a full synthetic MONAI training/evaluation bundle rather than only adding MLflow tracking to existing bundles as the manifest description claims. (`BENCHMARK.md:105`)
+- **MEDIUM** SECURITY/Benchmark report cites an SDI-1 mismatch: code implements a 'deploy' tracking mode and MedTech-specific operation tracking beyond the manifest’s stated scope (training/fine-tuning/evaluation/inference). (SDI-1): Excessive Agency: Benchmark report cites an SDI-1 mismatch: code implements a 'deploy' tracking mode and MedTech-specific operation tracking beyond the manifest’s stated scope (training/fine-tuning/evaluation/inference). (`BENCHMARK.md:108`)
+- **MEDIUM** SECURITY/Missing explicit privacy/data-disclosure warning about MLflow/Databricks logging and potential transmission of metrics/artifacts to remote tracking backends during execution. (SQP-2): Output Handling: Missing explicit privacy/data-disclosure warning about MLflow/Databricks logging and potential transmission of metrics/artifacts to remote tracking backends during execution. (`SKILL.md:40`)
+- **MEDIUM** SECURITY/Training config performs checkpoint saving to local filesystem, which is outside the manifest description focused on adding MLflow tracking. (SDI-1): Excessive Agency: Training config performs checkpoint saving to local filesystem, which is outside the manifest description focused on adding MLflow tracking. (`fixtures/synthetic_bundle/configs/train.json:30`)
+- **MEDIUM** SECURITY/Configuration defines a checkpoint saver that writes model artifacts to the filesystem without any user-facing warning or disclosure in this file. (SQP-2): Output Handling: Configuration defines a checkpoint saver that writes model artifacts to the filesystem without any user-facing warning or disclosure in this file. (`fixtures/synthetic_bundle/configs/train.json:30`)
+- 29 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 
