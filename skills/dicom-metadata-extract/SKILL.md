@@ -1,6 +1,6 @@
 ---
 name: dicom-metadata-extract
-description: Extracts selected header metadata from one DICOM file and flags which standard PHI tags are populated. scripts/extract_metadata.py reads the header without pixel data and prints JSON (study, series, and image fields, phi_present, phi_tags_found) to stdout or writes it to an --output path. Each other shipped file does one step - fixtures/generate_sample.py writes a synthetic sample_ct.dcm with fake PHI values beside itself, the tests run the extractor in a Python subprocess on that sample and validate its JSON against the bundled schema, and AGENTS.md gives the repository make command that runs it on the sample. Not for anonymization or clinical use.
+description: Extracts selected header metadata from one DICOM file without reading pixel data and reports which standard PHI tags are populated. The script prints JSON to stdout or writes it to a file. The skill also ships a synthetic sample generator and tests. Not for anonymization or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
