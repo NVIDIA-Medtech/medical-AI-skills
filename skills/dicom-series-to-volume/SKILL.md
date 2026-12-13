@@ -1,6 +1,6 @@
 ---
 name: dicom-series-to-volume
-description: Converts one DICOM series folder, intended for single-series CT, to a NIfTI volume - scripts/series_to_volume.py reads every file with pixel data, sorts slices by position, applies RescaleSlope and RescaleIntercept (Hounsfield units for CT), builds a RAS affine from orientation and spacing tags, writes a .nii.gz (by default beside the input folder), and prints JSON with geometry, axcodes, value range, modality, and a short header summary. It reports modality and series count but does not enforce CT or a single series. Each other shipped file does one step - fixtures/generate_fixtures.py deletes and rewrites the .dcm files of two synthetic 32-slice CT series (canonical and left-right flipped) in its own folder, and the test checks affine construction and NiBabel reorientation on synthetic geometry in memory. Not for multi-frame DICOM or clinical use.
+description: Converts one DICOM series folder to a NIfTI volume. The script sorts slices by ImagePositionPatient projected onto the slice normal, applies rescale slope and intercept, builds a RAS affine, writes a .nii.gz, and prints a JSON summary of geometry, value range, series count, and header fields that include study and series UIDs, descriptions, and study date. It does not enforce CT or a single series. The skill also ships a synthetic fixture generator and tests. Not for multi-frame DICOM or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]

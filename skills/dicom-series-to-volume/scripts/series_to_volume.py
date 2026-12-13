@@ -16,7 +16,7 @@
 
 """DICOM-series-to-volume skill.
 
-Reads a single-series DICOM directory, sorts by ImagePositionPatient z,
+Reads a single-series DICOM directory, sorts by ImagePositionPatient along the slice normal,
 applies RescaleSlope / RescaleIntercept, builds a NIfTI affine from
 ImageOrientationPatient + PixelSpacing + slice spacing, writes .nii.gz
 plus a JSON summary that includes the resulting axcodes.
