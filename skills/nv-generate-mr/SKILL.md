@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr
-description: Generates synthetic body MRI volumes (generic MRI, T1, T2, or FLAIR) using NV-Generate-CTMR rflow-mr on an NVIDIA GPU. Documented setup clones the upstream GitHub repository at a pinned commit, pip-installs its requirements, and runs the upstream downloader for the rflow-mr model weights from Hugging Face. The wrapper script locates the local checkout, stages config overrides, runs preflight and cost checks, launches the upstream image-generation script as a subprocess, records the upstream commit, writes staged configs and NIfTI volumes under the output directory, and prints a JSON summary. Not for paired masks or production training data.
+description: Generates synthetic body MRI volumes with NV-Generate-CTMR rflow-mr. The skill bundles a wrapper script and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights, or running generation. Not for paired masks or production training data.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
