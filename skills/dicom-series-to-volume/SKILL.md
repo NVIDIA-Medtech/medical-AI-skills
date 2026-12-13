@@ -1,6 +1,6 @@
 ---
 name: dicom-series-to-volume
-description: Converts one DICOM series folder to a NIfTI volume and prints a JSON summary of geometry and header fields, including study and series identifiers. It does not enforce CT or a single series. The skill also ships a synthetic fixture generator and tests. Not for multi-frame DICOM or clinical use.
+description: Converts one DICOM series folder to a NIfTI volume and prints a JSON summary of geometry and header fields, including study and series identifiers. The skill bundles a conversion script, a fixture generator, and a unit test; each does a single step, such as converting a series, writing synthetic CT test series, or checking the affine math. It does not enforce CT or a single series. Not for multi-frame DICOM or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
