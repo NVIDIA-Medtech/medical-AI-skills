@@ -1,7 +1,7 @@
 ---
 name: dicom-preflight-quality-v1
 description: Audits dicom_series_preflight evidence packs for pass/warn/fail preflight verdicts with explicit corruption, orientation, PHI, and consistency findings.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 ---
 
 # dicom_preflight_quality_v1

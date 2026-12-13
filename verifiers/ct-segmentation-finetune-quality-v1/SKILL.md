@@ -1,7 +1,7 @@
 ---
 name: ct-segmentation-finetune-quality-v1
 description: Deterministic verifier for nv_segment_ct_finetune evidence packs. Audits the finetuned checkpoint, training trajectory, and dataset audit signals already recorded by the wrapper. Engineering verification only.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 ---
 

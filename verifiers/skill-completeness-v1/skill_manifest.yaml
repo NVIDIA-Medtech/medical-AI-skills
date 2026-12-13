@@ -15,7 +15,7 @@
 
 id: medagent.verifiers.skill_completeness_v1
 version: 0.3.8
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 intended_use:
   summary: |
     Meta-skill that grades another skill directory against the
