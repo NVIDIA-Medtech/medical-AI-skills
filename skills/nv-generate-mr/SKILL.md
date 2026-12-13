@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr
-description: Generates synthetic body MRI volumes with NV-Generate-CTMR rflow-mr. The skill bundles a wrapper script and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights, or running generation. Not for paired masks or production training data.
+description: Generates synthetic body MRI volumes with NV-Generate-CTMR rflow-mr. The skill bundles a wrapper script and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights, or running generation. Not for brain MRI (use nv-generate-mr-brain), paired masks, or production training data.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
