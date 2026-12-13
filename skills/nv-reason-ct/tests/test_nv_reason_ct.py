@@ -800,7 +800,7 @@ def test_inference_loaders_and_generation_contract(
     assert runtime["truncated_by_max_new_tokens"] is truncated
 
 
-# Refuse to execute model code from a moving Hub ref such as a branch name.
+# Trusted inference rejects a moving Hub ref such as a branch name.
 @pytest.mark.parametrize("revision", ["main", "v1.0", TEST_COMMIT[:12]])
 def test_trusted_inference_requires_full_commit(wrapper, monkeypatch, tmp_path, revision):
     def fail_lookup(*_args, **_kwargs):
