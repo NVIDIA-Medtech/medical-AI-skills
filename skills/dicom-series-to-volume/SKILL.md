@@ -1,6 +1,6 @@
 ---
 name: dicom-series-to-volume
-description: Converts one DICOM series folder to a NIfTI volume. The script sorts slices by ImagePositionPatient projected onto the slice normal, applies rescale slope and intercept, builds a RAS affine, writes a .nii.gz, and prints a JSON summary of geometry, value range, series count, and header fields that include study and series UIDs, descriptions, and study date. It does not enforce CT or a single series. The skill also ships a synthetic fixture generator and tests. Not for multi-frame DICOM or clinical use.
+description: Converts one DICOM series folder to a NIfTI volume. The script sorts slices by ImagePositionPatient projected onto the slice normal, applies rescale slope and intercept, builds a RAS affine, writes a .nii.gz, and prints a JSON summary of geometry, value range, series count, and header fields that include study and series UIDs, descriptions, and study date. It does not enforce CT or a single series. The skill also ships a generator for two synthetic CT test series and unit tests. Not for multi-frame DICOM or clinical use.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [file_read, file_write, shell]
