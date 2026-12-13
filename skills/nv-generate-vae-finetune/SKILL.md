@@ -1,6 +1,6 @@
 ---
 name: nv-generate-vae-finetune
-description: Used for finetuning the NV-Generate-CTMR MAISI VAE from CT/MRI NIfTI datalists. Not for clinical or production data approval.
+description: Finetunes the NV-Generate-CTMR MAISI VAE on CT/MRI NIfTI volumes listed in a datalist. The wrapper validates the datalist, stages configs, and runs a single-GPU training loop in-process with upstream helpers, writing configs, autoencoder and discriminator checkpoints, TensorBoard logs, and a JSON summary under the output directory; --preflight only validates and stages. With --download-model-data the upstream helper downloads NV-Generate-CT weights from Hugging Face; the LPIPS loss may fetch weights from download.pytorch.org; both cache under ~/.cache. Each setup step does one thing - git clone the pinned NV-Generate-CTMR source from GitHub into ~/.cache/nvidia-skills, pip install its requirements plus lpips and tensorboard, or run TensorBoard locally to view training logs. An eval helper writes small synthetic CT/MR NIfTI volumes and a datalist. Not for clinical or production data approval.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
