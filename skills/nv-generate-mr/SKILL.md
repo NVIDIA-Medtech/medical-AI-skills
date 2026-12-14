@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr
-description: Previews or generates synthetic body MRI with NV-Generate-CTMR rflow-mr. Accepts a JSON config file path or the word default. The wrapper checks CUDA and weights, launches the upstream inference subprocess for generation, and reports NIfTI paths, geometry, intensity statistics and SHA-256 hashes of weights and images. Includes manual setup instructions for dependencies and model downloads.
+description: Runs the NV-Generate-CTMR rflow-mr wrapper for synthetic body MRI. Given a JSON config file or default, it can preview GPU requirements or run inference and report generated NIfTI paths, geometry, intensity statistics and SHA-256 hashes. Engineering verification only.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
@@ -80,17 +80,39 @@ and records its commit. Its repo-local fallback is
 
 ## Examples
 
-From the Medical AI Skills repository root, generate a T1 body MRI on a prepared
-host. Replace the config path with the caller's file and use a fresh output directory.
+From the repository root on a prepared GPU host, generate a T1 body MRI with
+the supplied config. This example saves the full wrapper response in a fresh
+directory and uses `jq` to print the model inventory and image measurements
+only if the run passed the checks below.
 
 ```bash
-python skills/nv-generate-mr/scripts/run_mr.py PATH_TO_MR_CONFIG.json \
-  --output-dir runs/nv_generate_mr_demo --modality mri_t1 --random-seed 0
+run_dir=$(mktemp -d) &&
+python skills/nv-generate-mr/scripts/run_mr.py \
+  skills/nv-generate-mr/fixtures/default_mri_t1.json \
+  --output-dir "$run_dir" --modality mri_t1 --random-seed 0 > "$run_dir/result.json" &&
+jq -e '
+  select(.invocation.exit_code == 0 and .preflight.cuda.available and
+         .invocation.model_inventory.all_present and .output.num_samples > 0 and
+         .output.all_images_readable and .output.all_shapes_match_requested and
+         .output.all_spacing_match_requested and .output.all_images_finite and
+         .output.all_images_nonconstant and .output.all_images_nonnegative)
+  | select(all(.invocation.model_inventory.files[].sha256, .output.samples[].image_sha256;
+               type == "string" and test("^[0-9a-f]{64}$")))
+  | {weights: .invocation.model_inventory.files,
+     images: [.output.samples[] | {image_path, image_shape, image_spacing,
+               intensity_min, intensity_max, intensity_std, image_sha256}]}
+' "$run_dir/result.json"
 ```
 
-For a cost and readiness preview, append `--preflight-only` to the same
-command. For a command review, return the requested invocation without running
-setup or sampling.
+The wrapper calls the upstream inference subprocess and measures the files it
+writes. For the supplied fixture, expect a readable 128 × 256 × 256 image with
+1.25 × 1 × 1 mm spacing. If either command exits nonzero, inspect
+`$run_dir/result.json` and the wrapper's stderr. For an independent check on an
+evidence pack, run the [MR synthesis verifier](../../verifiers/mr-synthesis-quality-v1/SKILL.md).
+
+For a cost and readiness preview, add `--preflight-only` to the Python command
+and read its preview JSON directly. For a command review, return the invocation
+with the caller's paths.
 
 The first argument can also be `default` to use the upstream config.
 JSON overrides include `dim`, `spacing`, `num_inference_steps`,
