@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr
-description: Generates synthetic body MRI volumes with NV-Generate-CTMR rflow-mr. The skill bundles a wrapper script and setup commands; each does a single step, such as cloning the pinned upstream repository, installing its dependencies, downloading model weights, or running generation. Not for brain MRI (use nv-generate-mr-brain), paired masks, or production training data.
+description: Generates synthetic body MRI with NV-Generate-CTMR rflow-mr from a JSON request. The wrapper checks local model weights and CUDA, runs upstream inference, and reports NIfTI geometry. Setup instructions cover obtaining the checkout, weights, and dependencies. For brain MRI use nv-generate-mr-brain. Engineering verification only.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
@@ -25,7 +25,7 @@ metadata:
 - Read `skill_manifest.yaml` before changing arguments, side effects, or validation gates.
 - Run `scripts/run_mr.py` through the documented command below; keep outputs under a caller-provided run directory.
 - If a host agent exposes `run_script`, use `run_script("scripts/run_mr.py", args=[...])`; otherwise run the Bash/Python command shown below.
-- For a generation request, run the wrapper and report the image paths from `output.samples[].image_path` along with the shape and spacing checks. If a prerequisite fails, report the observed error.
+- For a generation request, run the wrapper and check the emitted JSON. Report success only when `invocation.exit_code` is zero and `output` records readable images matching the requested geometry. Give the paths from `output.samples[].image_path`. If generation is blocked, report the observed error.
 - For a command review, give the invocation for the caller’s environment. Install upstream requirements during setup on a fresh host. For a readiness check on a prepared GPU host, add `--preflight-only`. Its JSON reports `preflight: "ok"`, `estimated_cost`, CUDA information and the model inventory on success. This check requires the checkout, CUDA and weights and skips sampling.
 - Do not add `rm`, `mkdir`, or any cleanup of `--output-dir`; the wrapper creates it. Use a fresh `--output-dir` instead of deleting one.
 - Check the emitted JSON and paired verifier guidance before treating the run as evidence.
