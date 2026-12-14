@@ -25,14 +25,15 @@ metadata:
 - Read `skill_manifest.yaml` before changing arguments, side effects, or validation gates.
 - Run `scripts/run_mr.py` through the documented command below; keep outputs under a caller-provided run directory.
 - If a host agent exposes `run_script`, use `run_script("scripts/run_mr.py", args=[...])`; otherwise run the Bash/Python command shown below.
-- Emit a single bash code block, and keep the `python -m pip install -r "$NV_GENERATE_ROOT/requirements.txt"` step in that same command — the runtime may be a fresh environment without `nibabel`/MONAI, so dropping the install fails with `ModuleNotFoundError`.
+- For a generation request, run the wrapper and report the image paths from `output.samples[].image_path` along with the shape and spacing checks. If a prerequisite fails, report the observed error.
+- For a command review, give the invocation for the caller’s environment. Install upstream requirements during setup on a fresh host. For a readiness check on a prepared GPU host, add `--preflight-only`. Its JSON reports `preflight: "ok"`, `estimated_cost`, CUDA information and the model inventory on success. This check requires the checkout, CUDA and weights and skips sampling.
 - Do not add `rm`, `mkdir`, or any cleanup of `--output-dir`; the wrapper creates it. Use a fresh `--output-dir` instead of deleting one.
 - Check the emitted JSON and paired verifier guidance before treating the run as evidence.
 
 ## Available Scripts
 | Script | Purpose | Arguments |
 |---|---|---|
-| `scripts/run_mr.py` | Primary entrypoint declared by skill_manifest.yaml. | `MODEL_CONFIG.json --output-dir OUT_DIR --modality mri_t1 [--random-seed N] [--yes]` |
+| `scripts/run_mr.py` | Primary entrypoint declared by skill_manifest.yaml. | `MODEL_CONFIG.json --output-dir OUT_DIR --modality mri_t1 [--random-seed N] [--preflight-only] [--yes]` |
 
 ## Prerequisites
 - Runtime requirements: GPU/CUDA when declared by the manifest; Python packages listed in `runtime.side_effects.pip_packages`.
@@ -63,8 +64,8 @@ summarizes the generated NIfTI volume.
 
 ## Exact Runnable Surface
 
-For user run commands in a fresh benchmark environment, use this setup plus
-repo-root wrapper command exactly:
+After preparing the checkout and weights as described below, run from the
+Medical AI Skills repository root. Install the requirements on a fresh host:
 
 ```bash
 export NV_GENERATE_ROOT="${NV_GENERATE_ROOT:-$HOME/.cache/nvidia-skills/upstreams/NV-Generate-CTMR-61c4ec7}" && \

@@ -28,13 +28,14 @@ metadata:
 - Run `scripts/run_mr_brain_finetune.py` from the Medical AI Skills repo root.
 - If a host agent exposes `run_script`, use `run_script("scripts/run_mr_brain_finetune.py", args=[...])`; otherwise run the Bash/Python command below.
 - For a command-shape review, do not install packages, clone repositories,
-  download weights, or start GPU training. Emit only the wrapper command with
+  download weights, or start GPU training. Give the wrapper command with
   the supplied datalist, an explicit `--data-base-dir`, an explicit
-  `--output-dir`, and the requested modality.
+  `--output-dir`, and the requested modality. Answer any questions about prerequisites or outputs alongside the command.
 - When the user explicitly asks for a training-launch command, do not silently
   replace it with `--preflight`; include `--preflight` only for a preflight
   request.
 - Use `--preflight` first when checking a new datalist; remove `--preflight` only when the user explicitly wants to launch GPU finetuning.
+- For an offline datalist check, point `--data-base-dir` at the root of the listed images. Preflight checks file existence and reports case counts and modalities in `input`. It can do this without an upstream checkout. A filename placeholder suffices for that check. Real training requires readable NIfTI volumes and model weights. Preflight produces no checkpoint.
 - For a staged preflight input bundle directory, use `BUNDLE/preflight_datalist.json` as the datalist and `BUNDLE/preflight_dataset` as `--data-base-dir` when those files are present.
 
 ## Examples
@@ -126,7 +127,7 @@ This is a thin wrapper around the upstream `train_diff_unet_tutorial.ipynb` flow
 3. **Write embedding sidecars** — a `<emb>.nii.gz.json` per embedding with `spacing`/`modality` (and body-region indices when the model uses them). This is the one piece of glue that lives in the notebook (cell 19), not in upstream `scripts/`, and `diff_model_train` requires it; the skill owns it.
 4. `python -m scripts.diff_model_train` (cell 21), optionally `python -m scripts.diff_model_infer`.
 
-**Tune by editing the config JSON, not by adding flags.** All training/inference hyperparameters (`lr`, `batch_size`, `cache_rate`, inference `dim`/`spacing`/`num_inference_steps`/`cfg_guidance_scale`, …) live in `config_maisi_diff_model_rflow-mr-brain.json`. Edit the upstream copy, or pass your own with `--model-config FILE` (and `--env-config` / `--model-def` for the other two). The wrapper only ever rewrites the fields below.
+**Tune by editing the config JSON, not by adding flags.** All training/inference hyperparameters (`lr`, `batch_size`, `cache_rate`, inference `dim`/`spacing`/`num_inference_steps`/`cfg_guidance_scale`, …) live in `config_maisi_diff_model_rflow-mr-brain.json`. Copy the pinned model config outside the checkout, edit the copy, and pass it with `--model-config FILE` (and `--env-config` / `--model-def` for the other two). The wrapper only ever rewrites the fields below.
 
 Environment JSON (`environment_maisi_diff_model_rflow-mr-brain.json`) — fields the wrapper rewrites per run:
 
