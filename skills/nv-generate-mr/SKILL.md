@@ -1,6 +1,6 @@
 ---
 name: nv-generate-mr
-description: Runs NV-Generate-CTMR rflow-mr to synthesize body MRI from a JSON request or preview its GPU and checkpoint requirements. Reports the generated NIfTI paths, shape and spacing. Engineering verification only.
+description: Previews or generates synthetic body MRI with NV-Generate-CTMR rflow-mr. Accepts a JSON config file path or the word default. The wrapper checks CUDA and weights, launches the upstream inference subprocess for generation, and reports NIfTI paths, geometry, intensity statistics and SHA-256 hashes of weights and images. Includes manual setup instructions for dependencies and model downloads.
 license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash
 permissions: [env, file_read, file_write, network, shell]
@@ -25,7 +25,7 @@ metadata:
 - Read `skill_manifest.yaml` before changing arguments, side effects, or validation gates.
 - Run `scripts/run_mr.py` through the documented command below; keep outputs under a caller-provided run directory.
 - If a host agent exposes `run_script`, use `run_script("scripts/run_mr.py", args=[...])`; otherwise run the Bash/Python command shown below.
-- For a generation request, run the wrapper and check the emitted JSON. Report success only when `invocation.exit_code` is zero and `output` records readable images matching the requested geometry. Give the paths from `output.samples[].image_path`. If generation is blocked, report the observed error.
+- For a generation request, run the wrapper and check the emitted JSON. Report success only when `invocation.exit_code` is zero and `output` records readable images matching the requested geometry. Give the paths from `output.samples[].image_path`. The JSON also contains weight and image SHA-256 hashes, intensity statistics and upstream process logs. If generation is blocked, report the observed error.
 - For a command review, give the invocation for the caller’s environment. Install upstream requirements during setup on a fresh host. For a readiness check on a prepared GPU host, add `--preflight-only`. Its JSON reports `preflight: "ok"`, `estimated_cost`, CUDA information and the model inventory on success. This check requires the checkout, CUDA and weights and skips sampling.
 - Do not add `rm`, `mkdir`, or any cleanup of `--output-dir`; the wrapper creates it. Use a fresh `--output-dir` instead of deleting one.
 - Check the emitted JSON and paired verifier guidance before treating the run as evidence.
@@ -70,7 +70,9 @@ in [skill_manifest.yaml](skill_manifest.yaml). Those commands clone from GitHub,
 install the upstream requirements into the selected Python environment and fetch
 the body MR weights from Hugging Face. The required files are
 `models/autoencoder_v2.pt` and `models/diff_unet_3d_rflow-mr.pt`.
-When the checkout, packages and weights are present, go straight to the wrapper.
+For setup, use a Python environment selected by the caller. The generation and
+preview commands assume the assets and packages are installed already. A command
+review requires neither package installation nor model downloads.
 
 Use a CUDA GPU with at least 16 GB VRAM. The wrapper checks the checkout layout
 and records its commit. Its repo-local fallback is
